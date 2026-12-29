@@ -168,6 +168,94 @@ public final class I18n {
         put("btn_adm_reject", "❌ Reject", "❌ Отклонить", "❌ رد");
         put("btn_adm_reply", "💬 Reply in Bot", "💬 Ответить", "💬 پاسخ داخل ربات");
         put("btn_adm_deliver", "🎁 Send Item in Bot", "🎁 Выдать в боте", "🎁 ارسال محصول در ربات");
+
+        // Admin panel actions & prompts
+        put("adm_deleted", "Deleted ✅", "Удалено ✅", "حذف شد ✅");
+        put("adm_removed", "Removed ✅", "Удалено ✅", "حذف شد ✅");
+        put("adm_approved", "Approved ✅", "Подтверждено ✅", "تایید شد ✅");
+        put("adm_approved_auto", "Approved & auto-delivered ✅", "Подтверждено и выдано ✅", "تایید و خودکار تحویل داده شد ✅");
+        put("adm_rejected", "Rejected ❌", "Отклонено ❌", "رد شد ❌");
+        put("adm_already_done", "Order already processed.", "Заказ уже обработан.", "این سفارش قبلاً بررسی شده است.");
+        put("adm_order_not_found", "Order not found.", "Заказ не найден.", "سفارش یافت نشد.");
+        put("adm_reply_sent", "✅ Reply sent.", "✅ Ответ отправлен.", "✅ پاسخ ارسال شد.");
+        put("adm_reply_fail", "❌ Failed to send reply.", "❌ Не удалось отправить ответ.", "❌ ارسال پاسخ ناموفق بود.");
+        put("adm_delivered_ok", "✅ Delivered inside bot!", "✅ Выдано внутри бота!", "✅ داخل ربات تحویل داده شد!");
+        put("adm_delivered_fail", "❌ Failed to deliver.", "❌ Не удалось выдать.", "❌ ارسال محصول ناموفق بود.");
+        put("adm_approve_send_prompt", "Order #%d approved. Send the product inside the bot:", "Заказ №%d подтвержден. Отправьте товар внутри бота:", "سفارش #%d تایید شد. محصول را همینجا داخل ربات ارسال کنید:");
+
+        put("ask_pack_name", "Enter product name (or /cancel):", "Введите название товара (или /cancel):", "نام محصول را وارد کنید (یا /cancel بزنید):");
+        put("ask_pack_price", "Enter price (numbers only):", "Введите цену (только цифры):", "قیمت را وارد کنید (فقط عدد):");
+        put("err_pack_price", "Invalid price. Enter numbers only:", "Неверная цена. Введите только цифры:", "قیمت نامعتبر است. فقط عدد وارد کنید:");
+        put("ask_pack_desc", "Enter short description (or 'skip'):", "Введите краткое описание (или 'skip'):", "توضیح کوتاه را وارد کنید (یا skip بنویسید):");
+        put("ask_pack_deliv", "Optional: enter instant in-bot auto-delivery text (or 'skip'):", "Необязательно: текст автовыдачи (или 'skip'):", "اختیاری: متن تحویل خودکار داخل ربات را وارد کنید (یا skip بنویسید):");
+        put("ask_pack_edit_deliv", "Send auto-delivery text for this product (or 'clear' to remove):", "Отправьте текст автовыдачи (или 'clear' для удаления):", "متن تحویل خودکار این محصول را بفرستید (یا clear برای حذف):");
+        put("adm_pack_added", "✅ Product added.", "✅ Товар добавлен.", "✅ محصول اضافه شد.");
+        put("adm_pack_deliv_updated", "✅ Auto-delivery text updated.", "✅ Текст автовыдачи обновлен.", "✅ متن تحویل خودکار به‌روز شد.");
+        put("btn_add_product", "➕ Add Product", "➕ Добавить товар", "➕ افزودن محصول");
+        put("tag_auto", " [Auto]", " [Авто]", " [خودکار]");
+
+        put("ask_disc_code", "Enter discount code (e.g. SAVE20):", "Введите промокод (напр. SAVE20):", "کد تخفیف را وارد کنید (مثلاً SAVE20):");
+        put("ask_disc_pct", "Enter discount percent (1-99):", "Введите процент скидки (1-99):", "درصد تخفیف را وارد کنید (۱ تا ۹۹):");
+        put("err_disc_pct", "Enter a number between 1 and 99:", "Введите число от 1 до 99:", "عددی بین ۱ تا ۹۹ وارد کنید:");
+        put("ask_disc_days", "Valid for how many days? (0 = never expires):", "На сколько дней? (0 = бессрочно):", "چند روز معتبر باشد؟ (0 = بدون انقضا):");
+        put("adm_disc_created", "✅ Discount code created: %s", "✅ Промокод создан: %s", "✅ کد تخفیف ساخته شد: %s");
+        put("btn_create_code", "➕ Create Code", "➕ Создать промокод", "➕ ساخت کد تخفیف");
+
+        put("ask_ch_id", "Send channel @username or numeric ID (-100...).\nMake sure the bot is an Admin in that channel.",
+                "Отправьте @username канала или ID (-100...).\nУбедитесь, что бот является админом канала.",
+                "آیدی کانال (@username یا عدد -100...) را بفرستید.\nمطمئن شوید ربات در آن کانال ادمین است.");
+        put("err_ch_invite", "⚠️ Private invite links cannot be used as channel ID.\nForward a message from that channel to @userinfobot to get its numeric ID (starts with -100), then send that number.",
+                "⚠️ Приватную ссылку-приглашение нельзя использовать как ID.\nПерешлите сообщение из канала боту @userinfobot, чтобы получить ID (-100...), и отправьте его.",
+                "⚠️ لینک دعوت خصوصی به‌عنوان آیدی کانال قابل قبول نیست.\nیک پیام از کانال را به @userinfobot فوروارد کنید و آیدی عددی (شروع‌شده با -100) را ارسال کنید.");
+        put("ask_ch_link", "Send invite link for this channel (or 'skip' if public @username):",
+                "Отправьте ссылку-приглашение (или 'skip' для публичного канала):",
+                "لینک دعوت کانال را بفرستید (یا skip برای کانال عمومی با @username):");
+        put("err_ch_access", "⚠️ Could not verify access to %s. Make sure the bot is an Admin in that channel and the ID is correct.",
+                "⚠️ Не удалось проверить доступ к %s. Убедитесь, что бот — админ канала и ID верный.",
+                "⚠️ دسترسی به %s تایید نشد. مطمئن شوید ربات در کانال ادمین است و آیدی درست است.");
+        put("adm_ch_added", "✅ Channel verified & added: %s", "✅ Канал проверен и добавлен: %s", "✅ کانال تایید و اضافه شد: %s");
+        put("btn_add_channel", "➕ Add Channel", "➕ Добавить канал", "➕ افزودن کانال");
+
+        put("ask_deliver_order", "Send the text or photo to deliver to the buyer for order #%d (or /cancel):",
+                "Отправьте текст или фото для выдачи по заказу №%d (или /cancel):",
+                "متن یا عکس محصول را برای تحویل سفارش #%d ارسال کنید (یا /cancel بزنید):");
+        put("ask_reply_user", "Send text or photo reply to user %d (or /cancel):",
+                "Отправьте текст или фото в ответ пользователю %d (или /cancel):",
+                "متن یا عکس پاسخ را برای کاربر %d ارسال کنید (یا /cancel بزنید):");
+        put("ask_broadcast", "Send the broadcast text message (or /cancel):",
+                "Отправьте текст для рассылки (или /cancel):",
+                "متن پیام همگانی را ارسال کنید (یا /cancel بزنید):");
+        put("adm_bc_sent", "✅ Broadcast sent to %d user(s).", "✅ Рассылка отправлена (%d).", "✅ پیام همگانی به %d کاربر ارسال شد.");
+
+        put("ask_pay", "Send payment details (card/wallet/account):", "Отправьте реквизиты оплаты (карта/кошелек):", "اطلاعات پرداخت (شماره کارت/کیف‌پول) را بفرستید:");
+        put("ask_holder", "Send account holder name:", "Отправьте имя получателя:", "نام صاحب حساب را بفرستید:");
+        put("ask_welcome", "Send welcome text (or 'clear' to remove):", "Отправьте текст приветствия (или 'clear' для удаления):", "متن خوش‌آمدگویی را بفرستید (یا clear برای حذف):");
+        put("ask_curr", "Send currency label (e.g. USD, RUB, Toman):", "Отправьте название валюты (напр. USD, RUB, Toman):", "واحد پول را بفرستید (مثلاً Toman, USD, RUB):");
+        put("adm_pay_saved", "✅ Payment details saved.", "✅ Реквизиты сохранены.", "✅ اطلاعات پرداخت ذخیره شد.");
+        put("adm_holder_saved", "✅ Account holder saved.", "✅ Получатель сохранен.", "✅ نام صاحب حساب ذخیره شد.");
+        put("adm_welcome_saved", "✅ Welcome text updated.", "✅ Приветствие обновлено.", "✅ متن خوش‌آمدگویی به‌روز شد.");
+        put("adm_curr_saved", "✅ Currency updated to %s", "✅ Валюта обновлена: %s", "✅ واحد پول تغییر یافت به %s");
+
+        put("ask_add_admin", "Send the numeric Telegram user ID to grant admin access:", "Отправьте числовой Telegram ID для выдачи прав админа:", "آیدی عددی تلگرام را برای افزودن ادمین بفرستید:");
+        put("adm_added", "✅ Admin added: %d", "✅ Админ добавлен: %d", "✅ ادمین اضافه شد: %d");
+        put("err_invalid_id", "❌ Invalid numeric Telegram ID.", "❌ Неверный числовой Telegram ID.", "❌ آیدی عددی تلگرام نامعتبر است.");
+        put("adm_owner_label", "👑 Owner: ", "👑 Владелец: ", "👑 مالک: ");
+        put("btn_remove_admin", "🚫 Remove %d", "🚫 Удалить %d", "🚫 حذف %d");
+        put("btn_add_admin", "➕ Add Admin ID", "➕ Добавить админа", "➕ افزودن ادمین");
+
+        put("set_pay_lbl", "💳 Payment: ", "💳 Оплата: ", "💳 پرداخت: ");
+        put("set_holder_lbl", "👤 Holder: ", "👤 Получатель: ", "👤 صاحب حساب: ");
+        put("set_curr_lbl", "💱 Currency: ", "💱 Валюта: ", "💱 واحد پول: ");
+        put("set_msgs_lbl", "💬 User messages: ", "💬 Сообщения: ", "💬 پیام به ادمین: ");
+        put("set_mode_lbl", "🚚 Delivery mode: ", "🚚 Выдача: ", "🚚 حالت تحویل: ");
+        put("set_loy_lbl", "🎁 Loyalty codes: ", "🎁 Лояльность: ", "🎁 کد وفاداری: ");
+        put("btn_set_pay", "💳 Payment", "💳 Оплата", "💳 پرداخت");
+        put("btn_set_holder", "👤 Holder", "👤 Получатель", "👤 صاحب حساب");
+        put("btn_set_welcome", "👋 Welcome", "👋 Приветствие", "👋 خوش‌آمدگویی");
+        put("btn_set_curr", "💱 Currency", "💱 Валюта", "💱 واحد پول");
+        put("btn_set_msgs", "💬 Messages: %s", "💬 Сообщения: %s", "💬 پیام به ادمین: %s");
+        put("btn_set_mode", "🚚 Mode: %s", "🚚 Режим: %s", "🚚 حالت: %s");
+        put("btn_set_loy", "🎁 Loyalty: %s", "🎁 Лояльность: %s", "🎁 وفاداری: %s");
     }
 
     private static void put(String key, String en, String ru, String fa) {

@@ -542,12 +542,12 @@ public class BotEngine {
         if (data.equals("a_pk_add")) {
             tg.answerCallbackQuery(cqId, null, false);
             storage.updateUserState(adminId, STATE_ADM_PACK_NAME, "");
-            tg.sendMessage(adminId, "Enter product name (or /cancel):", null, null);
+            tg.sendMessage(adminId, t("ask_pack_name"), null, null);
             return;
         }
         if (data.startsWith("a_pk_del:")) {
             storage.deletePack(parseLongSafe(data.substring(9), -1));
-            tg.answerCallbackQuery(cqId, "Deleted ✅", false);
+            tg.answerCallbackQuery(cqId, t("adm_deleted"), false);
             sendAdminPacksMenu(adminId);
             return;
         }
@@ -555,7 +555,7 @@ public class BotEngine {
             long id = parseLongSafe(data.substring(8), -1);
             tg.answerCallbackQuery(cqId, null, false);
             storage.updateUserState(adminId, STATE_ADM_PACK_EDIT_DELIV + id, "");
-            tg.sendMessage(adminId, "Send auto-delivery text for this product (or 'clear' to remove):", null, null);
+            tg.sendMessage(adminId, t("ask_pack_edit_deliv"), null, null);
             return;
         }
         if (data.equals("a_discs")) {
@@ -566,12 +566,12 @@ public class BotEngine {
         if (data.equals("a_dc_add")) {
             tg.answerCallbackQuery(cqId, null, false);
             storage.updateUserState(adminId, STATE_ADM_DISC_CODE, "");
-            tg.sendMessage(adminId, "Enter discount code (e.g. SAVE20):", null, null);
+            tg.sendMessage(adminId, t("ask_disc_code"), null, null);
             return;
         }
         if (data.startsWith("a_dc_del:")) {
             storage.deleteDiscountCode(data.substring(9));
-            tg.answerCallbackQuery(cqId, "Deleted ✅", false);
+            tg.answerCallbackQuery(cqId, t("adm_deleted"), false);
             sendAdminDiscountsMenu(adminId);
             return;
         }
@@ -583,14 +583,12 @@ public class BotEngine {
         if (data.equals("a_ch_add")) {
             tg.answerCallbackQuery(cqId, null, false);
             storage.updateUserState(adminId, STATE_ADM_CH_ID, "");
-            tg.sendMessage(adminId,
-                    "Send channel @username or numeric ID (-100...).\nMake sure the bot is an Admin in that channel.",
-                    null, null);
+            tg.sendMessage(adminId, t("ask_ch_id"), null, null);
             return;
         }
         if (data.startsWith("a_ch_del:")) {
             storage.removeChannel(parseLongSafe(data.substring(9), -1));
-            tg.answerCallbackQuery(cqId, "Removed ✅", false);
+            tg.answerCallbackQuery(cqId, t("adm_removed"), false);
             sendAdminChannelsMenu(adminId);
             return;
         }
@@ -611,20 +609,20 @@ public class BotEngine {
             long oid = parseLongSafe(data.substring(8), -1);
             tg.answerCallbackQuery(cqId, null, false);
             storage.updateUserState(adminId, STATE_ADM_DELIVER_ORDER + oid, "");
-            tg.sendMessage(adminId, "Send the text or photo to deliver to the buyer for order #" + oid + " (or /cancel):", null, null);
+            tg.sendMessage(adminId, tf("ask_deliver_order", oid), null, null);
             return;
         }
         if (data.startsWith("a_reply:")) {
             long uid = parseLongSafe(data.substring(8), -1);
             tg.answerCallbackQuery(cqId, null, false);
             storage.updateUserState(adminId, STATE_ADM_REPLY_USER + uid, "");
-            tg.sendMessage(adminId, "Send text or photo reply to user " + uid + " (or /cancel):", null, null);
+            tg.sendMessage(adminId, tf("ask_reply_user", uid), null, null);
             return;
         }
         if (data.equals("a_bc")) {
             tg.answerCallbackQuery(cqId, null, false);
             storage.updateUserState(adminId, STATE_ADM_BROADCAST, "");
-            tg.sendMessage(adminId, "Send the broadcast text message (or /cancel):", null, null);
+            tg.sendMessage(adminId, t("ask_broadcast"), null, null);
             return;
         }
         if (data.equals("a_sets")) {
@@ -635,25 +633,25 @@ public class BotEngine {
         if (data.equals("a_s_pay")) {
             tg.answerCallbackQuery(cqId, null, false);
             storage.updateUserState(adminId, STATE_ADM_SET_PAY, "");
-            tg.sendMessage(adminId, "Send payment details (card/wallet/account):", null, null);
+            tg.sendMessage(adminId, t("ask_pay"), null, null);
             return;
         }
         if (data.equals("a_s_hold")) {
             tg.answerCallbackQuery(cqId, null, false);
             storage.updateUserState(adminId, STATE_ADM_SET_HOLDER, "");
-            tg.sendMessage(adminId, "Send account holder name:", null, null);
+            tg.sendMessage(adminId, t("ask_holder"), null, null);
             return;
         }
         if (data.equals("a_s_wel")) {
             tg.answerCallbackQuery(cqId, null, false);
             storage.updateUserState(adminId, STATE_ADM_SET_WELCOME, "");
-            tg.sendMessage(adminId, "Send welcome text (or 'clear' to remove):", null, null);
+            tg.sendMessage(adminId, t("ask_welcome"), null, null);
             return;
         }
         if (data.equals("a_s_curr")) {
             tg.answerCallbackQuery(cqId, null, false);
             storage.updateUserState(adminId, STATE_ADM_SET_CURR, "");
-            tg.sendMessage(adminId, "Send currency label (e.g. USD, RUB, Toman):", null, null);
+            tg.sendMessage(adminId, t("ask_curr"), null, null);
             return;
         }
         if (data.equals("a_s_msg_tog")) {
@@ -685,7 +683,7 @@ public class BotEngine {
         if (data.equals("a_adm_add") && isOwner(adminId)) {
             tg.answerCallbackQuery(cqId, null, false);
             storage.updateUserState(adminId, STATE_ADM_ADD_ADMIN, "");
-            tg.sendMessage(adminId, "Send the numeric Telegram user ID to grant admin access:", null, null);
+            tg.sendMessage(adminId, t("ask_add_admin"), null, null);
             return;
         }
         if (data.startsWith("a_adm_rm:") && isOwner(adminId)) {
@@ -693,7 +691,7 @@ public class BotEngine {
             if (rmId > 0 && rmId != ownerId) {
                 storage.setUserAdmin(rmId, false);
             }
-            tg.answerCallbackQuery(cqId, "Removed ✅", false);
+            tg.answerCallbackQuery(cqId, t("adm_removed"), false);
             sendAdminManagementMenu(adminId);
         }
     }
@@ -708,7 +706,7 @@ public class BotEngine {
             boolean ok = photoFileId != null
                     ? tg.sendPhoto(uid, photoFileId, text, null, null)
                     : tg.sendMessage(uid, text, null, null);
-            tg.sendMessage(adminId, ok ? "✅ Reply sent." : "❌ Failed to send reply.", null, null);
+            tg.sendMessage(adminId, ok ? t("adm_reply_sent") : t("adm_reply_fail"), null, null);
             return;
         }
 
@@ -717,37 +715,37 @@ public class BotEngine {
             Models.Order order = storage.getOrder(oid);
             storage.updateUserState(adminId, STATE_NONE, "");
             if (order == null) {
-                tg.sendMessage(adminId, "Order not found.", null, null);
+                tg.sendMessage(adminId, t("adm_order_not_found"), null, null);
                 return;
             }
             boolean ok = photoFileId != null
                     ? tg.sendPhoto(order.userId, photoFileId, text, null, null)
                     : tg.sendMessage(order.userId, tf("order_approved_inbot", order.id, escapeHtml(text)), "HTML", null);
-            tg.sendMessage(adminId, ok ? "✅ Delivered inside bot!" : "❌ Failed to deliver.", null, null);
+            tg.sendMessage(adminId, ok ? t("adm_delivered_ok") : t("adm_delivered_fail"), null, null);
             return;
         }
 
         if (state.equals(STATE_ADM_PACK_NAME)) {
             storage.updateUserState(adminId, STATE_ADM_PACK_PRICE + text, "");
-            tg.sendMessage(adminId, "Enter price (numbers only):", null, null);
+            tg.sendMessage(adminId, t("ask_pack_price"), null, null);
             return;
         }
         if (state.startsWith(STATE_ADM_PACK_PRICE)) {
             String name = state.substring(STATE_ADM_PACK_PRICE.length());
             long price = parseLongSafe(text.replaceAll("[^0-9]", ""), -1);
             if (price < 0) {
-                tg.sendMessage(adminId, "Invalid price. Enter numbers only:", null, null);
+                tg.sendMessage(adminId, t("err_pack_price"), null, null);
                 return;
             }
             storage.updateUserState(adminId, STATE_ADM_PACK_DESC + name + "|" + price, "");
-            tg.sendMessage(adminId, "Enter short description (or 'skip'):", null, null);
+            tg.sendMessage(adminId, t("ask_pack_desc"), null, null);
             return;
         }
         if (state.startsWith(STATE_ADM_PACK_DESC)) {
             String payload = state.substring(STATE_ADM_PACK_DESC.length());
             String desc = text.equalsIgnoreCase("skip") ? "" : text;
             storage.updateUserState(adminId, STATE_ADM_PACK_DELIV + payload + "|" + desc, "");
-            tg.sendMessage(adminId, "Optional: enter instant in-bot auto-delivery text (or 'skip'):", null, null);
+            tg.sendMessage(adminId, t("ask_pack_deliv"), null, null);
             return;
         }
         if (state.startsWith(STATE_ADM_PACK_DELIV)) {
@@ -758,7 +756,7 @@ public class BotEngine {
             String deliv = text.equalsIgnoreCase("skip") ? "" : text;
             storage.addPack(name, price, desc, deliv);
             storage.updateUserState(adminId, STATE_NONE, "");
-            tg.sendMessage(adminId, "✅ Product added.", null, null);
+            tg.sendMessage(adminId, t("adm_pack_added"), null, null);
             sendAdminPacksMenu(adminId);
             return;
         }
@@ -769,7 +767,7 @@ public class BotEngine {
             if (p != null) {
                 p.deliveryText = text.equalsIgnoreCase("clear") ? "" : text;
                 storage.updatePack(p);
-                tg.sendMessage(adminId, "✅ Auto-delivery text updated.", null, null);
+                tg.sendMessage(adminId, t("adm_pack_deliv_updated"), null, null);
             }
             sendAdminPacksMenu(adminId);
             return;
@@ -777,18 +775,18 @@ public class BotEngine {
 
         if (state.equals(STATE_ADM_DISC_CODE)) {
             storage.updateUserState(adminId, STATE_ADM_DISC_PCT + text.toUpperCase(Locale.US), "");
-            tg.sendMessage(adminId, "Enter discount percent (1-99):", null, null);
+            tg.sendMessage(adminId, t("ask_disc_pct"), null, null);
             return;
         }
         if (state.startsWith(STATE_ADM_DISC_PCT)) {
             String code = state.substring(STATE_ADM_DISC_PCT.length());
             int pct = parseIntSafe(text.replaceAll("[^0-9]", ""), -1);
             if (pct < 1 || pct > 99) {
-                tg.sendMessage(adminId, "Enter a number between 1 and 99:", null, null);
+                tg.sendMessage(adminId, t("err_disc_pct"), null, null);
                 return;
             }
             storage.updateUserState(adminId, STATE_ADM_DISC_DAYS + code + "|" + pct, "");
-            tg.sendMessage(adminId, "Valid for how many days? (0 = never expires):", null, null);
+            tg.sendMessage(adminId, t("ask_disc_days"), null, null);
             return;
         }
         if (state.startsWith(STATE_ADM_DISC_DAYS)) {
@@ -803,7 +801,7 @@ public class BotEngine {
             dc.createdBy = adminId;
             storage.saveDiscountCode(dc);
             storage.updateUserState(adminId, STATE_NONE, "");
-            tg.sendMessage(adminId, "✅ Discount code created: " + code, null, null);
+            tg.sendMessage(adminId, tf("adm_disc_created", code), null, null);
             sendAdminDiscountsMenu(adminId);
             return;
         }
@@ -811,15 +809,12 @@ public class BotEngine {
         if (state.equals(STATE_ADM_CH_ID)) {
             String raw = text.trim();
             if (raw.contains("t.me/+") || raw.contains("joinchat/")) {
-                tg.sendMessage(adminId,
-                        "⚠️ Private invite links cannot be used as channel ID.\n"
-                        + "Forward a message from that channel to @userinfobot to get its numeric ID (starts with -100), then send that number.",
-                        null, null);
+                tg.sendMessage(adminId, t("err_ch_invite"), null, null);
                 return;
             }
             String norm = normalizeChannelId(raw);
             storage.updateUserState(adminId, STATE_ADM_CH_LINK + norm, "");
-            tg.sendMessage(adminId, "Send invite link for this channel (or 'skip' if public @username):", null, null);
+            tg.sendMessage(adminId, t("ask_ch_link"), null, null);
             return;
         }
         if (state.startsWith(STATE_ADM_CH_LINK)) {
@@ -828,15 +823,12 @@ public class BotEngine {
             String title = tg.checkChannelTitle(chatId);
             if (title == null) {
                 storage.updateUserState(adminId, STATE_NONE, "");
-                tg.sendMessage(adminId,
-                        "⚠️ Could not verify access to " + chatId
-                        + ". Make sure the bot is an Admin in that channel and the ID is correct.",
-                        null, null);
+                tg.sendMessage(adminId, tf("err_ch_access", chatId), null, null);
                 return;
             }
             storage.addChannel(chatId, title, link);
             storage.updateUserState(adminId, STATE_NONE, "");
-            tg.sendMessage(adminId, "✅ Channel verified & added: " + title, null, null);
+            tg.sendMessage(adminId, tf("adm_ch_added", title), null, null);
             sendAdminChannelsMenu(adminId);
             return;
         }
@@ -844,28 +836,28 @@ public class BotEngine {
         if (state.equals(STATE_ADM_SET_PAY)) {
             storage.setSetting(BotConfig.KEY_PAYMENT_DETAILS, text);
             storage.updateUserState(adminId, STATE_NONE, "");
-            tg.sendMessage(adminId, "✅ Payment details saved.", null, null);
+            tg.sendMessage(adminId, t("adm_pay_saved"), null, null);
             sendAdminSettingsMenu(adminId);
             return;
         }
         if (state.equals(STATE_ADM_SET_HOLDER)) {
             storage.setSetting(BotConfig.KEY_PAYMENT_HOLDER, text);
             storage.updateUserState(adminId, STATE_NONE, "");
-            tg.sendMessage(adminId, "✅ Account holder saved.", null, null);
+            tg.sendMessage(adminId, t("adm_holder_saved"), null, null);
             sendAdminSettingsMenu(adminId);
             return;
         }
         if (state.equals(STATE_ADM_SET_WELCOME)) {
             storage.setSetting(BotConfig.KEY_WELCOME_TEXT, text.equalsIgnoreCase("clear") ? "" : text);
             storage.updateUserState(adminId, STATE_NONE, "");
-            tg.sendMessage(adminId, "✅ Welcome text updated.", null, null);
+            tg.sendMessage(adminId, t("adm_welcome_saved"), null, null);
             sendAdminSettingsMenu(adminId);
             return;
         }
         if (state.equals(STATE_ADM_SET_CURR)) {
             storage.setSetting(BotConfig.KEY_CURRENCY, text.trim());
             storage.updateUserState(adminId, STATE_NONE, "");
-            tg.sendMessage(adminId, "✅ Currency updated to " + text.trim(), null, null);
+            tg.sendMessage(adminId, tf("adm_curr_saved", text.trim()), null, null);
             sendAdminSettingsMenu(adminId);
             return;
         }
@@ -874,9 +866,9 @@ public class BotEngine {
             storage.updateUserState(adminId, STATE_NONE, "");
             if (newId > 0) {
                 storage.setUserAdmin(newId, true);
-                tg.sendMessage(adminId, "✅ Admin added: " + newId, null, null);
+                tg.sendMessage(adminId, tf("adm_added", newId), null, null);
             } else {
-                tg.sendMessage(adminId, "❌ Invalid numeric Telegram ID.", null, null);
+                tg.sendMessage(adminId, t("err_invalid_id"), null, null);
             }
             sendAdminManagementMenu(adminId);
             return;
@@ -887,7 +879,7 @@ public class BotEngine {
             for (Models.User u : storage.getAllUsers()) {
                 if (tg.sendMessage(u.userId, text, null, null)) sent++;
             }
-            tg.sendMessage(adminId, "✅ Broadcast sent to " + sent + " user(s).", null, null);
+            tg.sendMessage(adminId, tf("adm_bc_sent", sent), null, null);
             sendAdminHome(adminId);
         }
     }
@@ -895,7 +887,7 @@ public class BotEngine {
     private void approveOrder(String cqId, long adminId, long orderId) {
         Models.Order order = storage.getOrder(orderId);
         if (order == null || !"pending_review".equals(order.status)) {
-            tg.answerCallbackQuery(cqId, "Order already processed.", true);
+            tg.answerCallbackQuery(cqId, t("adm_already_done"), true);
             return;
         }
         order.status = "approved";
@@ -926,32 +918,32 @@ public class BotEngine {
         if (isInBotDelivery()) {
             if (pack != null && pack.deliveryText != null && !pack.deliveryText.trim().isEmpty()) {
                 tg.sendMessage(order.userId, tf("order_approved_inbot", order.id, escapeHtml(pack.deliveryText)) + reward, "HTML", null);
-                tg.answerCallbackQuery(cqId, "Approved & auto-delivered ✅", false);
+                tg.answerCallbackQuery(cqId, t("adm_approved_auto"), false);
             } else {
                 tg.sendMessage(order.userId, t("order_approved_wait_delivery").replace("%d", String.valueOf(order.id)) + reward, "HTML", null);
-                tg.answerCallbackQuery(cqId, "Approved ✅", false);
+                tg.answerCallbackQuery(cqId, t("adm_approved"), false);
                 List<List<Models.InlineButton>> kb = Collections.singletonList(
                         Collections.singletonList(Models.InlineButton.callback(t("btn_adm_deliver"), "a_deliv:" + order.id))
                 );
-                tg.sendMessage(adminId, "Order #" + order.id + " approved. Send the product inside the bot:", null, kb);
+                tg.sendMessage(adminId, tf("adm_approve_send_prompt", order.id), null, kb);
             }
         } else {
             tg.sendMessage(order.userId, tf("order_approved_dm", order.id) + reward, "HTML", null);
-            tg.answerCallbackQuery(cqId, "Approved ✅", false);
+            tg.answerCallbackQuery(cqId, t("adm_approved"), false);
         }
     }
 
     private void rejectOrder(String cqId, long adminId, long orderId) {
         Models.Order order = storage.getOrder(orderId);
         if (order == null || !"pending_review".equals(order.status)) {
-            tg.answerCallbackQuery(cqId, "Order already processed.", true);
+            tg.answerCallbackQuery(cqId, t("adm_already_done"), true);
             return;
         }
         order.status = "rejected";
         order.reviewedBy = adminId;
         storage.updateOrder(order);
         tg.sendMessage(order.userId, tf("order_rejected", order.id), null, userHomeKeyboard());
-        tg.answerCallbackQuery(cqId, "Rejected ❌", false);
+        tg.answerCallbackQuery(cqId, t("adm_rejected"), false);
     }
 
     private void sendAdminPacksMenu(long adminId) {
@@ -964,14 +956,14 @@ public class BotEngine {
             for (Models.Pack p : packs) {
                 sb.append("• <b>").append(escapeHtml(p.name)).append("</b> — ")
                   .append(formatPrice(p.price)).append(" ").append(escapeHtml(getCurrency()))
-                  .append(p.deliveryText != null && !p.deliveryText.isEmpty() ? " [Auto]" : "").append("\n");
+                  .append(p.deliveryText != null && !p.deliveryText.isEmpty() ? t("tag_auto") : "").append("\n");
                 kb.add(Arrays.asList(
                         Models.InlineButton.callback("🎁 " + truncate(p.name, 10), "a_pk_ed:" + p.id),
                         Models.InlineButton.callback("🗑 " + truncate(p.name, 10), "a_pk_del:" + p.id)
                 ));
             }
         }
-        kb.add(Collections.singletonList(Models.InlineButton.callback("➕ Add Product", "a_pk_add")));
+        kb.add(Collections.singletonList(Models.InlineButton.callback(t("btn_add_product"), "a_pk_add")));
         kb.add(Collections.singletonList(Models.InlineButton.callback(t("btn_adm_back"), "a_home")));
         tg.sendMessage(adminId, sb.toString(), "HTML", kb);
     }
@@ -988,7 +980,7 @@ public class BotEngine {
                 kb.add(Collections.singletonList(Models.InlineButton.callback("🗑 " + dc.code, "a_dc_del:" + dc.code)));
             }
         }
-        kb.add(Collections.singletonList(Models.InlineButton.callback("➕ Create Code", "a_dc_add")));
+        kb.add(Collections.singletonList(Models.InlineButton.callback(t("btn_create_code"), "a_dc_add")));
         kb.add(Collections.singletonList(Models.InlineButton.callback(t("btn_adm_back"), "a_home")));
         tg.sendMessage(adminId, sb.toString(), "HTML", kb);
     }
@@ -1006,7 +998,7 @@ public class BotEngine {
                 kb.add(Collections.singletonList(Models.InlineButton.callback("🗑 " + truncate(ch.chatId, 16), "a_ch_del:" + ch.id)));
             }
         }
-        kb.add(Collections.singletonList(Models.InlineButton.callback("➕ Add Channel", "a_ch_add")));
+        kb.add(Collections.singletonList(Models.InlineButton.callback(t("btn_add_channel"), "a_ch_add")));
         kb.add(Collections.singletonList(Models.InlineButton.callback(t("btn_adm_back"), "a_home")));
         tg.sendMessage(adminId, sb.toString(), "HTML", kb);
     }
@@ -1037,28 +1029,28 @@ public class BotEngine {
         boolean loyOn = "1".equals(storage.getSetting(BotConfig.KEY_LOYALTY_ENABLED, BotConfig.DEFAULT_LOYALTY_ENABLED));
 
         String text = "⚙️ <b>" + t("btn_adm_settings") + "</b>\n\n"
-                + "💳 Payment: " + (pay.isEmpty() ? "-" : "<code>" + escapeHtml(pay) + "</code>") + "\n"
-                + "👤 Holder: " + (holder.isEmpty() ? "-" : escapeHtml(holder)) + "\n"
-                + "💱 Currency: <b>" + escapeHtml(curr) + "</b>\n"
-                + "💬 User messages: <b>" + (msgOn ? t("state_on") : t("state_off")) + "</b>\n"
-                + "🚚 Delivery mode: <b>" + (inBot ? t("mode_inbot") : t("mode_dm")) + "</b>\n"
-                + "🎁 Loyalty codes: <b>" + (loyOn ? t("state_on") : t("state_off")) + "</b>";
+                + t("set_pay_lbl") + (pay.isEmpty() ? "-" : "<code>" + escapeHtml(pay) + "</code>") + "\n"
+                + t("set_holder_lbl") + (holder.isEmpty() ? "-" : escapeHtml(holder)) + "\n"
+                + t("set_curr_lbl") + "<b>" + escapeHtml(curr) + "</b>\n"
+                + t("set_msgs_lbl") + "<b>" + (msgOn ? t("state_on") : t("state_off")) + "</b>\n"
+                + t("set_mode_lbl") + "<b>" + (inBot ? t("mode_inbot") : t("mode_dm")) + "</b>\n"
+                + t("set_loy_lbl") + "<b>" + (loyOn ? t("state_on") : t("state_off")) + "</b>";
 
         List<List<Models.InlineButton>> kb = new ArrayList<>();
         kb.add(Arrays.asList(
-                Models.InlineButton.callback("💳 Payment", "a_s_pay"),
-                Models.InlineButton.callback("👤 Holder", "a_s_hold")
+                Models.InlineButton.callback(t("btn_set_pay"), "a_s_pay"),
+                Models.InlineButton.callback(t("btn_set_holder"), "a_s_hold")
         ));
         kb.add(Arrays.asList(
-                Models.InlineButton.callback("👋 Welcome", "a_s_wel"),
-                Models.InlineButton.callback("💱 Currency", "a_s_curr")
+                Models.InlineButton.callback(t("btn_set_welcome"), "a_s_wel"),
+                Models.InlineButton.callback(t("btn_set_curr"), "a_s_curr")
         ));
         kb.add(Collections.singletonList(Models.InlineButton.callback(
-                "💬 Messages: " + (msgOn ? t("state_on") : t("state_off")), "a_s_msg_tog")));
+                tf("btn_set_msgs", msgOn ? t("state_on") : t("state_off")), "a_s_msg_tog")));
         kb.add(Collections.singletonList(Models.InlineButton.callback(
-                "🚚 Mode: " + (inBot ? t("mode_inbot") : t("mode_dm")), "a_s_mode_tog")));
+                tf("btn_set_mode", inBot ? t("mode_inbot") : t("mode_dm")), "a_s_mode_tog")));
         kb.add(Collections.singletonList(Models.InlineButton.callback(
-                "🎁 Loyalty: " + (loyOn ? t("state_on") : t("state_off")), "a_s_ltog")));
+                tf("btn_set_loy", loyOn ? t("state_on") : t("state_off")), "a_s_ltog")));
         kb.add(Collections.singletonList(Models.InlineButton.callback(t("btn_adm_back"), "a_home")));
         tg.sendMessage(adminId, text, "HTML", kb);
     }
@@ -1066,14 +1058,14 @@ public class BotEngine {
     private void sendAdminManagementMenu(long ownerId) {
         List<Models.User> sec = storage.getSecondaryAdmins();
         StringBuilder sb = new StringBuilder("👥 <b>" + t("btn_adm_admins") + "</b>\n\n");
-        sb.append("👑 Owner: <code>").append(this.ownerId).append("</code>\n\n");
+        sb.append(t("adm_owner_label")).append("<code>").append(this.ownerId).append("</code>\n\n");
         List<List<Models.InlineButton>> kb = new ArrayList<>();
         for (Models.User u : sec) {
             if (u.userId == this.ownerId) continue;
             sb.append("• ").append(escapeHtml(u.firstName)).append(" | <code>").append(u.userId).append("</code>\n");
-            kb.add(Collections.singletonList(Models.InlineButton.callback("🚫 Remove " + u.userId, "a_adm_rm:" + u.userId)));
+            kb.add(Collections.singletonList(Models.InlineButton.callback(tf("btn_remove_admin", u.userId), "a_adm_rm:" + u.userId)));
         }
-        kb.add(Collections.singletonList(Models.InlineButton.callback("➕ Add Admin ID", "a_adm_add")));
+        kb.add(Collections.singletonList(Models.InlineButton.callback(t("btn_add_admin"), "a_adm_add")));
         kb.add(Collections.singletonList(Models.InlineButton.callback(t("btn_adm_back"), "a_home")));
         tg.sendMessage(ownerId, sb.toString(), "HTML", kb);
     }
