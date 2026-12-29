@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F0FDFA"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:id="@+id/rootContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#0F766E"
+            android:padding="20dp"
+            android:layout_marginBottom="14dp"
+            android:elevation="2dp">
+
+            <TextView
+                android:id="@+id/tvAppTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="PocketBot Server"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvAppSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Self-hosted Telegram Store &amp; Delivery Bot"
+                android:textColor="#CCFBF1"
+                android:textSize="13sp"
+                android:paddingTop="4dp" />
+        </LinearLayout>
+
+        <!-- Card 1: Language -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:elevation="2dp"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:id="@+id/tvCardLang"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Language"
+                android:textColor="#0F766E"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:paddingBottom="10dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnLangEn"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="EN"
+                    android:textSize="13sp"
+                    android:layout_marginEnd="6dp"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#0F766E" />
+
+                <Button
+                    android:id="@+id/btnLangRu"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="RU"
+                    android:textSize="13sp"
+                    android:layout_marginEnd="6dp"
+                    android:textColor="#0F766E"
+                    style="?attr/materialButtonOutlinedStyle" />
+
+                <Button
+                    android:id="@+id/btnLangFa"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="فارسی"
+                    android:textSize="13sp"
+                    android:textColor="#0F766E"
+                    style="?attr/materialButtonOutlinedStyle" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Card 2: Credentials -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:elevation="2dp"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:id="@+id/tvCardSetup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bot Credentials"
+                android:textColor="#0F766E"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:paddingBottom="10dp" />
+
+            <EditText
+                android:id="@+id/etBotToken"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="BotFather Token"
+                android:layout_marginBottom="10dp" />
+
+            <EditText
+                android:id="@+id/etOwnerId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Owner Numeric Telegram ID"
+                android:layout_marginBottom="10dp" />
+
+            <EditText
+                android:id="@+id/etCurrency"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Currency Label (e.g. USD, RUB, Toman)"
+                android:layout_marginBottom="10dp" />
+
+            <TextView
+                android:id="@+id/tvBotIdentity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#0F766E"
+                android:textSize="13sp"
+                android:paddingBottom="8dp"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnVerifySave"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Verify &amp; Save Credentials"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#0F766E" />
+        </LinearLayout>
+
+        <!-- Card 3: Server Control -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:elevation="2dp"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:id="@+id/tvCardServer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Server Control"
+                android:textColor="#0F766E"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:paddingBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvServerStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Server: Stopped"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:paddingBottom="4dp" />
+
+            <TextView
+                android:id="@+id/tvServerMeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="13sp"
+                android:textColor="#475569"
+                android:paddingBottom="12dp" />
+
+            <Button
+                android:id="@+id/btnToggleServer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Start Bot Server"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#0F766E"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/btnBatteryOpt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Disable Battery Optimization"
+                android:textColor="#0F766E"
+                android:layout_marginBottom="8dp"
+                style="?attr/materialButtonOutlinedStyle" />
+
+            <Button
+                android:id="@+id/btnCopyErrors"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Copy Last Hour Errors (0)"
+                android:textColor="#0F766E"
+                style="?attr/materialButtonOutlinedStyle" />
+        </LinearLayout>
+
+        <!-- Card 4: Feature Toggles -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:elevation="2dp"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/tvCardFeatures"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bot Features"
+                android:textColor="#0F766E"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:paddingBottom="8dp" />
+
+            <Switch
+                android:id="@+id/swAllowMessages"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Allow users to message admin"
+                android:textSize="14sp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp" />
+
+            <Switch
+                android:id="@+id/swInBotDelivery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="In-bot delivery (instead of manual DM)"
+                android:textSize="14sp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp" />
+
+            <Switch
+                android:id="@+id/swNotifyStart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Notify all users when server starts"
+                android:textSize="14sp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
